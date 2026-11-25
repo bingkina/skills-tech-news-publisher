@@ -42,7 +42,7 @@ Title text (verbatim): "<finalized article title>" if title text is used; otherw
 Additional copy (verbatim): "<exact A-grade-supported copy and its visual purpose>" if additional readable copy is used; otherwise omit this line
 Typography: derive a restrained hierarchy from the image palette; use a dark neutral base and 1–2 coordinated accent colors for key words or status; preserve exact text and thumbnail readability; avoid a flat all-black title
 Product logo: include <verified official product logo> whenever it can be shown accurately. Use <official logo reference> when available. Preserve the mark’s shape, proportions, spelling, and official colors.
-Constraints: use only confirmed article details; no watermark, no fake UI, no inaccurate text, no distorted or unverified brand marks, no unsupported product details or numbers
+Constraints: use only confirmed article details; omit the “51ALLAI” publisher name and logo; no watermark, no fake UI, no inaccurate text, no distorted or unverified brand marks, no unsupported product details or numbers
 Avoid: dark neon stock imagery, generic circuit-board backgrounds, visual clutter, hype, science-fiction elements unrelated to the article
 ```
 
@@ -52,12 +52,13 @@ Use built-in `image_gen` (Image 2) by default for the cover. Use relevant screen
 
 Use the product’s official website or official brand resources for logo references in both initial generation and targeted corrections. Use the asset as a reference for the generated mark.
 
-Generate exactly one cover before the first user preview. Inspect it for subject relevance, factual consistency, composition, accurate text, fake interfaces, and unsupported details. Check that the overall palette follows the verified primary product colors and that any product logo required by the prompt is present and accurate. Verify the actual pixel dimensions before preview or upload (for example, 1880×800 for an exact 2.35:1 ratio). If the ratio is wrong, crop or extend the canvas locally only when the title, Logo, and focal subject remain intact. Never stretch or squeeze the image to force the ratio.
+Generate exactly one cover before the first user preview. Inspect it for subject relevance, factual consistency, composition, accurate text, fake interfaces, unsupported details, and any added 51ALLAI publisher branding. Check that the overall palette follows the verified primary product colors and that any product logo required by the prompt is present and accurate. Verify the actual pixel dimensions before preview or upload (for example, 1880×800 for an exact 2.35:1 ratio). If the ratio is wrong, crop or extend the canvas locally only when the title, Logo, and focal subject remain intact. Never stretch or squeeze the image to force the ratio.
 
 If the first result fails any check, save and show that first result, identify the specific issue, and wait for explicit user approval before making any correction, edit, or regeneration. Do not issue a second `image_gen` call automatically, including for a wrong ratio, misspelled title, inaccurate copy, distorted Logo, weak composition, or generic `imagegen` guidance to iterate after validation. A second image-generation call is allowed only after the user clearly requests a revision or regeneration.
 
 After the user explicitly requests a correction, treat it as a minimal edit:
 
+- Repeat the 51ALLAI publisher-branding exclusion in the edit prompt. If removing that branding, change only the added text or mark.
 - If generated text contains an unsupported claim, remove or replace that claim only.
 - Do not remove accurate A-grade-supported copy merely because it is not the article title. If unsupported panel copy must be removed, replace it with confirmed wording or clearly non-text visual elements, not abstract glyphs, pseudo-text, or decorative gibberish.
 - If title text is misspelled, correct the title text while preserving accurate visual elements.
