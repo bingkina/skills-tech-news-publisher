@@ -23,6 +23,8 @@ existing_related_posts:
   - <existing permalink and why it is relevant>
 topic_hub: <existing topic page, if relevant>
 distinct_angle: <new value supported by A-grade facts>
+reader_takeaway: <读者据此可以做出的具体判断或操作，以及对应证据>
+prior_coverage_action: <独立新稿、建议补更旧文或跳过，附理由>
 candidate_title: <entity + action + differentiating fact>
 candidate_slug: <short English slug>
 ```
@@ -41,6 +43,17 @@ For each intended section, list the user question, the answer, and its A-grade s
 - confirmed limits that materially affect use.
 
 The article should add editorial value beyond restating an announcement. Valid value includes a calculation using published prices, a compact comparison using verified specifications, or a plain-language explanation connecting a technical constraint to the user's choice. Label company-reported benchmarks accurately and do not turn them into independent conclusions.
+
+### 选题与原创信息检查
+
+先读最相关的历史报道，逐项核对原规则、本次变化、受影响的读者和实际操作。若只是延期、纠错或补充入口，且读者的问题没有变化，交付旧文路径、建议替换的段落和证据，默认不另建稿、不改正式文章。若适用人群、操作步骤或成本发生实质变化，说明新稿独立解决的问题。
+
+按选题选用有依据的内容，不机械套用栏目。
+
+- 版本更新或模型发布要对齐版本、日期、套餐和计量单位。比较价格时给出相同用量下的计算条件，分清输入、输出和缓存。不可直接横比不同评测条件的数字。
+- 工具教程优先给出能复现的入口、步骤、预期结果与限制。只有实际完成并留有记录的操作才能称为本站实测，注明客户端版本、测试日期、账号条件和可观察结果。文档步骤、厂商演示与用户素材不能冒充亲测。国内可用性、中文支持和支付渠道分别核实。
+- 连续报道写清旧规则何时结束、新旧政策能否叠加。例如同一周额度优惠延期不等于再次增加额度。用一手证据复核旧文中的关键数字，避免把过期信息写成现状。
+- 交稿前指出正文中超出公告复述的具体段落，如可复算的成本、版本差异对操作的影响或已验证的限制。只有改写、扩写或换标题时回到选题阶段。不要编造体验、观点或竞争对比，也不为凑字数添加通用建议。
 
 ## 3. Write for extraction and reading
 
@@ -61,6 +74,8 @@ Prefer, in order:
 3. an existing topic hub.
 
 The site's automatic related-post block supplements these links but does not replace them. Verify every local target exists. Do not force links merely to reach a quota.
+
+检查 source/topics/*/index.md 的 topic_tags 与新稿标签是否精确匹配。仅复用语义准确的标签。检查已发布旧文是否需要后续说明，若适用，在交付中单列旧文路径、插入位置和一句建议链接文案，标明待新稿上线后再添加。禁止让线上旧文链接到尚未发布的地址。
 
 ## 5. Prepare metadata
 
@@ -115,6 +130,8 @@ If the repository does not contain `test/*.test.mjs`, skip only that command and
 - visible “原始来源” and JSON-LD citation contain the structured `sources`;
 - internal links resolve to existing local pages;
 - no duplicate title, duplicate permalink, information-gap sentence, or body Sources section remains.
+
+验证草稿正文的链接指向已发布页面，排除仅在草稿构建中存在的目标。对已匹配专题，核对本地生成的文章与专题双向链接。若模板主动排除草稿，说明需在正式构建时复查，不修改模板。交付时简述本稿新增价值、实际验证范围和必要的旧文补更建议。没有实测时在交付说明中区分文档核对与实际操作，正文不写占位句。不承诺抓取、排名或收录结果。
 
 Draft URLs do not need to appear in the production sitemap before publication. Sitemap, news sitemap, live HTTP status, indexing, and Search Console checks belong to a separate post-publication request.
 
